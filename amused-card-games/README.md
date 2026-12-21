@@ -11,5 +11,7 @@ files or conversation text are sent to amused.live. Nothing secret is stored in 
 
 **Euchre.** Ask "Let's play Euchre." You get a computer partner across the table and two computer opponents. The moves sent are passes, calls, discards and cards played.
 
+**Invite Claude to your table.** Start a game at amused.live, then give Claude the table code before you press Start.
+
 **Rules in one line (Screw Your Neighbor).** One hidden card each; keep it or swap with the player on your left; Kings block swaps; lowest card loses a coin; last
 player with coins wins. Full rules are in the skill and at https://www.amused.live/screw/.

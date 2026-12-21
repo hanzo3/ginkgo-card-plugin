@@ -16,6 +16,7 @@ under Connectors and sign in to amused.live, then try again.
 - The last player with coins wins.
 
 ## Tools
+- `join_table` (`code`): sit at a table the user hosts (see below).
 - `start_table` (optional `players` 3 to 6, `coins` 3 to 5): sit at a new table. Replaces any current table.
 - `get_table`: your card, the other players, recent events and what you may do now. Call it at the start of every turn and after every move.
   It also gives `dealer`, `playOrder` (clockwise: the player on the dealer's left goes first and the dealer goes last) and `whoseTurn`. At the start of a round, and whenever the user asks, tell them who dealt and the order, for example "Queen dealt. Order: Ella, you, Ace, Queen. It is Ella's turn."
@@ -37,6 +38,13 @@ Draw it from the structured fields of `get_table`, not from prose:
 - **One set of choices:** the chips are the only place the moves appear. Don't list them in your text or draw them on the table; ask the question in plain words only. If the app has no chips, name the choices in your question instead. This rule beats any other line in this skill that says to tell the user what they may do.
 - **Order of messages:** post the drawing first, then send all your text (what happened, coins, and the closing question) in one message with the chips under it. Send nothing after that message in the turn, so the chips are the last thing on screen.
 - **After the reveal:** `roundResult` says who lost a coin, why (`why`) and shows every card; show the cards face up and state the result in a line.
+
+## Joining a table the user hosts
+When the user gives you a table code (six letters) or asks you to join or be invited to their game, don't start a new table. They create it at https://www.amused.live/screw/ and share the code before pressing Start.
+- Call `join_table` with the code, say you are seated, and tell them to press Start. You can't join after the game has started.
+- You are your own player here: make your own moves without asking, and skip the question about who plays. Say in a short line what you did. Don't tell the user your cards or draw them unless they ask: they are playing against you or beside you.
+- Other people wait on your turn. After each move, keep calling `get_table` until it is your turn again or the game ends. If you have to stop, tell the user to message you so you can take your turn.
+- Call `leave_table` only when the user asks; a computer player then takes your seat.
 
 ## How to play: ask who plays
 Before you sit down, **ask the user one question and wait for the answer**: "Do you want to play yourself, or should I play for you?" Skip the question only if they already said (for example "play for me" or "let me decide").
