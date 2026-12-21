@@ -23,7 +23,8 @@ under Connectors and sign in to amused.live, then try again.
   If a computer player swapped with you, `yourCardsThisRound` lists every card you held this round, oldest first: the first is the card you gave up and the last is the one you hold now. Tell the user, for example "Jack swapped with you: you gave him the 9 of clubs and now hold the 3 of hearts." The `recent` list says who swapped with whom.
 - `keep`, `swap`, `draw` (dealer only): your move for this turn.
 - `next_round`: after cards are shown, deal the next round now.
-- `leave_table`: stand up.
+- `wait_for_turn`: wait (up to 25 seconds) until it is your turn, the cards are shown or the game ends.
+- `leave_table`: stand up. It is never listed in `allowedMoves`, but it is always available: treat "Leave table" as a move the user can choose at any time.
 
 ## Showing the table
 Always draw the table as a visual, without being asked, every time the user is asked to decide and after each round: face-up and face-down cards, seats around the circle, coins, and the dealer and turn markers. The drawing is a picture only: put **no buttons** in it. Use the app's visual or widget tool when it has one (for example `post_widget` with `show_widget`, or `show_widget`). Fall back to the text layout below only when the app has no way to draw one, and keep the plain facts in a short line of text either way.
@@ -44,9 +45,10 @@ When the user gives you a table code (six letters) or asks you to join or be inv
 - Call `join_table` with the code, say you are seated, and tell them to press Start. You can't join after the game has started.
 - You are your own player here: make your own moves without asking, and skip the question about who plays. Say in a short line what you did. Don't tell the user your cards or draw them unless they ask: they are playing against you or beside you.
 - Other people wait on your turn. After every move, keep calling `wait_for_turn` until it is your turn again or the game ends; don't end your reply while you are waiting. It holds for up to 25 seconds each time. If you have to stop anyway, tell the user to message you.
-- When a round is scored and `next_round` is allowed, call it yourself rather than leaving it to the host, then go on waiting.
+- After a reveal, when `next_round` is in `allowedMoves`, deal it yourself so the table doesn't wait on the host, then go on waiting.
 - If you take more than 45 seconds over a move, a computer player makes it for you; `note` says so. Tell the user in a line and carry on.
-- Call `leave_table` only when the user asks; a computer player then takes your seat.
+- When the game ends, say who won and offer the chips "New game" and "Leave table".
+- Call `leave_table` when the user asks you to leave or picks "Leave table"; a computer player then takes your seat.
 
 ## How to play: ask who plays
 **First, new table or theirs?** Ask "Start a new table, or join yours?" with the chips "New table" and "Join my table", and wait. Skip it if they already said, gave a code, or picked this game from the card-games list (that means a new table). If they choose to join, ask for the six-letter code and follow "Joining a table the user hosts"; the question about who plays doesn't apply.
@@ -69,5 +71,7 @@ Ask once per game. If they change their mind mid-game ("you play", "let me take 
 - **When the user is out of coins** (`youAreOut` is true in `get_table`): never call `leave_table` on your own. Draw the table, say who knocked them out, then **ask once and wait** with a plain question that does not name the choices: "You're out. What would you like to do?" with **Watch** and **Leave table** chips under it.
   - *Watch:* stay at the table. Use `get_table` (and `next_round` after each reveal if the user wants to move faster; the game also continues by itself) and give a one-or-two line update each round: who lost a coin and who is still in. Announce the winner when the game ends, then offer a new game.
   - *Leave:* call `leave_table`, confirm, and offer a new game.
-- After the cards are shown, say who lost a coin and keep a short running count. When you are playing for the user, go on to the next round; when the user plays, draw the result, then end your text with a plain question such as "Ready for the next round?" without naming the choices, with "Deal next round" and "Leave table" chips under it. When someone wins, say so and offer another game.
+- After the cards are shown, say who lost a coin and keep a short running count. When you are playing for the user, go on to the next round; when the user plays, draw the result, then end your text with a plain question such as "Ready for the next round?" without naming the choices, with "Deal next round" and "Leave table" chips under it. When someone wins, say so and offer the chips "New game" and "Leave table".
+- "Leave table" is always an option, even mid-game. The first time you show the table, tell the user in one line that they can say "Leave table" at any time. When a chip row has room, include "Leave table" as the last chip.
+- Call `leave_table` only when the user asks to leave or picks "Leave table". Then say in one line that you left and that a computer player took the seat.
 - You only know the user's card and what the table has shown. Never guess or claim to know hidden cards.
