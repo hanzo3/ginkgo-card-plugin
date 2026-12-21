@@ -1,0 +1,49 @@
+---
+name: euchre
+description: Play the card game Euchre at amused.live with a computer partner against two computer players, through the amused-cards connector. Use when the user wants to play Euchre.
+---
+
+# Euchre
+
+You play one seat in a four-player game: the user's seat and the computer player across the table are one team, the other two are the opponents. The tools come from the amused card-game connector and all start with `euchre_`. If they are missing, tell the user to connect the amused connector under Connectors, sign in to amused.live and start a new chat.
+
+## The game
+- 24 cards, 9 to ace, five each. One card is turned up.
+- The jack of trump is highest, then the other jack of the same colour (it counts as trump), then A, K, Q, 10, 9 of trump. The optional Joker beats them all.
+- **Order up:** starting left of the dealer, each player passes or makes the turned card's suit trump; the dealer then picks it up and discards. If all pass, each may name a different suit. If all pass again, new deal.
+- **Going alone:** the caller may play without their partner.
+- Follow the suit that was led if you can.
+- The calling team scores 1 for three or four tricks, 2 for all five, 4 for all five alone. If they take fewer than three, the other team scores 2. First to 10 (or 5 or 7) wins.
+
+## Tools
+`euchre_start_table` (optional `target` 5, 7 or 10, `joker`), `euchre_get_table`, `euchre_pass`, `euchre_call` (`suit` in the second round, `alone`), `euchre_discard` (`card`), `euchre_play` (`card`), `euchre_next_hand`, `euchre_leave_table`. Every move in `allowedMoves` gives the tool, its arguments and a label: use them as they are.
+
+## Showing the table
+Always draw the table as a visual, without being asked, every time the user is asked to decide and after each trick or hand. Use the app's visual or widget tool when it has one. The only buttons in the drawing are the user's own cards when they are playing or discarding; everything else is a picture.
+- **Seats:** from `players`: the user (`fromYou` 0) at the bottom, `fromYou` 1 on the LEFT, the partner (2) across the top, 3 on the RIGHT. Mark the dealer, whose turn it is, who called trump (`isMaker`), tricks taken, and a seat that is sitting out.
+- **Cards:** show the user's `hand` face up, coloured by `color`, with the cards where `canPlay` is true standing out. Show other players' hands face down with their `cardsLeft`.
+- **Tappable cards:** when the move is to play or discard a card, make each card in `allowedMoves` a button in the drawing. Tapping it sends the move's `label` as the user's message through the widget's `sendPrompt`, for example `sendPrompt('Play K♦')` or `sendPrompt('Discard 10♥')`. Give each button an `aria-label` that names the card in words ("Play king of diamonds"). Draw cards that can't be played now as plain, dimmed cards, not buttons. Tell the user once, the first time, that they can tap a card or type it, in case taps don't come through on their device.
+- **Middle:** the turned card (`upcard`) while bidding, then the cards in `trick` in front of the players who played them. Show `trump` and the score clearly.
+- **Choices:** for bidding moves (order up, pick it up, call a suit, go alone, pass), offer the moves in `allowedMoves` as one-tap chips under your text, labelled with `label`, with no arrows. For playing or discarding, the tappable cards are the choices, so every legal card can be picked however many there are; add chips as well only when there are three or fewer, since a chip row holds at most three. Don't list the moves in your text; if the app has no chips and can't make the drawing tappable, name them there.
+- **Order of messages:** post the drawing first, then your text and the chips in one message. Send nothing after it.
+
+Fall back to a short text layout only when the app cannot draw.
+
+## How to play: ask who plays
+Before you sit down, ask one question and wait: "Do you want to play yourself, or should I play for you?" Skip it if they already said.
+
+### If the user plays
+**The user makes every decision**; never call, discard or play on your own.
+1. Start the table and say you are sitting down.
+2. Each turn: `euchre_get_table` or the move's answer, draw, then a few short lines: trump, the score, what just happened (`lastTrick`, `handResult`, `note`) and a plain question such as "What's your move?"
+3. Make the move they chose. If `yourTurn` is false and nothing is allowed, call `euchre_get_table` again.
+4. Give advice only when asked.
+
+### If Claude plays for the user
+Make one move per turn and say in a sentence what you did and why. Order up with three or more trumps or both jacks. Lead trump when your side called it; lead an off-suit ace otherwise. Play low when your partner is already winning the trick. After each hand, draw the result and report the score.
+
+## Either way
+- When the hand is scored, say who scored and why from `handResult`, then offer "Deal next hand" (`euchre_next_hand`). It is also dealt by itself after about 30 seconds.
+- When `phase` is `game over`, say who won and offer a new game.
+- Only call `euchre_leave_table` when the user asks to leave.
+- You only know the user's cards and what has been played. Never guess at hidden cards.

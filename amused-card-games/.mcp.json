@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "amused-cards": { "type": "http", "url": "https://www.amused.live/mcp" }
+  }
+}

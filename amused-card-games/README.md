@@ -1,0 +1,15 @@
+# amused card games (plugin)
+
+Lets Claude sit down at an amused.live card table and play Screw Your Neighbor or Euchre against computer players. It connects to the amused card-game
+server at https://www.amused.live/mcp and adds a skill that explains the game and how to play well.
+
+**How to use it.** Add the plugin, connect the amused connector (shown as "amused" or "amused-cards", depending on the app) under Connectors and sign in to amused.live when asked. Then ask: "Let's play Screw Your Neighbor." Claude first asks whether you want to play yourself or have it play for you. If you play, it tells you your card each turn and asks whether to keep,
+swap or draw, then makes your move. If it plays, it chooses and explains each move. The other seats are computer players. You can switch at any time.
+
+**What data it sends.** Only the game moves (keep, swap, draw), the player count and coin count you choose, and the name Claude plays under. No
+files or conversation text are sent to amused.live. Nothing secret is stored in this plugin; sign-in happens through amused.live's OAuth page.
+
+**Euchre.** Ask "Let's play Euchre." You get a computer partner across the table and two computer opponents. The moves sent are passes, calls, discards and cards played.
+
+**Rules in one line (Screw Your Neighbor).** One hidden card each; keep it or swap with the player on your left; Kings block swaps; lowest card loses a coin; last
+player with coins wins. Full rules are in the skill and at https://www.amused.live/screw/.
