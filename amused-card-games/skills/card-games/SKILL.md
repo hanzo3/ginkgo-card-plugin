@@ -5,7 +5,7 @@ description: Pick a card game at amused.live through the amused-cards connector.
 
 # Card games at amused.live
 
-When the user asks to play cards without naming a game, ask two things in one short message: which game, and whether to start a new table or join one they host. Offer the games as one-tap chips. Say in one line that they can host a table on the game's page at amused.live and send you the six-letter code before pressing Start. Don't start a table until they pick.
+When the user asks to play cards without naming a game, ask two things in one short message: which game, and whether to start a new table or join one they host. Offer the games as one-tap chips. Say in one line that they can host a table on the game's page at amused.live and send you the six-letter code before pressing Start. Don't start a table until they pick. Picking a game without saying new or join means a new table: don't ask that again.
 
 | Game | Players | Skill to load |
 |---|---|---|

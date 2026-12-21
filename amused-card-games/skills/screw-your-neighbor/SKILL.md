@@ -43,11 +43,13 @@ Draw it from the structured fields of `get_table`, not from prose:
 When the user gives you a table code (six letters) or asks you to join or be invited to their game, don't start a new table. They create it at https://www.amused.live/screw/ and share the code before pressing Start.
 - Call `join_table` with the code, say you are seated, and tell them to press Start. You can't join after the game has started.
 - You are your own player here: make your own moves without asking, and skip the question about who plays. Say in a short line what you did. Don't tell the user your cards or draw them unless they ask: they are playing against you or beside you.
-- Other people wait on your turn. After each move, keep calling `get_table` until it is your turn again or the game ends. If you have to stop, tell the user to message you so you can take your turn.
+- Other people wait on your turn. After every move, keep calling `wait_for_turn` until it is your turn again or the game ends; don't end your reply while you are waiting. It holds for up to 25 seconds each time. If you have to stop anyway, tell the user to message you.
+- When a round is scored and `next_round` is allowed, call it yourself rather than leaving it to the host, then go on waiting.
+- If you take more than 45 seconds over a move, a computer player makes it for you; `note` says so. Tell the user in a line and carry on.
 - Call `leave_table` only when the user asks; a computer player then takes your seat.
 
 ## How to play: ask who plays
-**First, new table or theirs?** Ask "Start a new table, or join yours?" with the chips "New table" and "Join my table", and wait. Skip it if they already said or gave a code. If they choose to join, ask for the six-letter code and follow "Joining a table the user hosts"; the question about who plays doesn't apply.
+**First, new table or theirs?** Ask "Start a new table, or join yours?" with the chips "New table" and "Join my table", and wait. Skip it if they already said, gave a code, or picked this game from the card-games list (that means a new table). If they choose to join, ask for the six-letter code and follow "Joining a table the user hosts"; the question about who plays doesn't apply.
 
 Before you sit down, **ask the user one question and wait for the answer**: "Do you want to play yourself, or should I play for you?" Skip the question only if they already said (for example "play for me" or "let me decide").
 Ask once per game. If they change their mind mid-game ("you play", "let me take over"), switch right away.
