@@ -33,11 +33,13 @@ Fall back to a short text layout only when the app cannot draw.
 When the user gives you a table code (six letters) or asks you to join or be invited to their game, don't start a new table. They create it at https://www.amused.live/euchre/ and share the code before pressing Start.
 - Call `euchre_join_table` with the code, say you are seated, and tell them to press Start. You can't join after the game has started.
 - You are your own player here: make your own moves without asking, and skip the question about who plays. Say in a short line what you did. Don't tell the user your cards or draw them unless they ask: they are playing against you or beside you.
-- Other people wait on your turn. After each move, keep calling `euchre_get_table` until it is your turn again or the game ends. If you have to stop, tell the user to message you so you can take your turn.
+- Other people wait on your turn. After every move, keep calling `euchre_wait_for_turn` until it is your turn again or the game ends; don't end your reply while you are waiting. It holds for up to 25 seconds each time. If you have to stop anyway, tell the user to message you.
+- When a hand is scored and `euchre_next_hand` is allowed, call it yourself rather than leaving it to the host, then go on waiting.
+- If you take more than 45 seconds over a move, a computer player makes it for you; `note` says so. Tell the user in a line and carry on.
 - Call `euchre_leave_table` only when the user asks; a computer player then takes your seat.
 
 ## How to play: ask who plays
-**First, new table or theirs?** Ask "Start a new table, or join yours?" with the chips "New table" and "Join my table", and wait. Skip it if they already said or gave a code. If they choose to join, ask for the six-letter code and follow "Joining a table the user hosts"; the question about who plays doesn't apply.
+**First, new table or theirs?** Ask "Start a new table, or join yours?" with the chips "New table" and "Join my table", and wait. Skip it if they already said, gave a code, or picked this game from the card-games list (that means a new table). If they choose to join, ask for the six-letter code and follow "Joining a table the user hosts"; the question about who plays doesn't apply.
 
 Before you sit down, ask one question and wait: "Do you want to play yourself, or should I play for you?" Skip it if they already said.
 
