@@ -1,7 +1,7 @@
 {
   "name": "amused-card-games",
   "displayName": "amused card games",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Play Screw Your Neighbor and Euchre against computer players at amused.live, using your own cards. More card games to come.",
   "author": { "name": "amused.live", "url": "https://www.amused.live/cards" },
   "license": "MIT"
