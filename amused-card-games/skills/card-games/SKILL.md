@@ -14,6 +14,8 @@ When the user asks to play cards without naming a game, list the games below in 
 
 Once they pick, load that game's skill and follow it from the start, including its question about whether they play or you play for them.
 
+If they give a table code to join their game, ask which game it is if they haven't said, then load that skill and follow "Joining a table the user hosts".
+
 If they ask which games there are, list the table above and offer to start one.
 
 When a new game is added to this plugin, add a row here.
