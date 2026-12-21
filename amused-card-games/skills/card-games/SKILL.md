@@ -12,7 +12,7 @@ When the user asks to play cards without naming a game, list the games below in 
 | Screw Your Neighbor | You against 2 to 5 computer players. Quick rounds, one card each. | screw-your-neighbor |
 | Euchre | You and a computer partner against two computer players. Tricks and trump, first to 10. | euchre |
 
-Once they pick, load that game's skill and follow it from the start, including its question about whether they play or you play for them.
+Once they pick, load that game's skill and follow it from the start, including its questions: a new table or joining theirs, and then whether they play or you play for them.
 
 If they give a table code to join their game, ask which game it is if they haven't said, then load that skill and follow "Joining a table the user hosts".
 

@@ -37,6 +37,8 @@ When the user gives you a table code (six letters) or asks you to join or be inv
 - Call `euchre_leave_table` only when the user asks; a computer player then takes your seat.
 
 ## How to play: ask who plays
+**First, new table or theirs?** Ask "Start a new table, or join yours?" with the chips "New table" and "Join my table", and wait. Skip it if they already said or gave a code. If they choose to join, ask for the six-letter code and follow "Joining a table the user hosts"; the question about who plays doesn't apply.
+
 Before you sit down, ask one question and wait: "Do you want to play yourself, or should I play for you?" Skip it if they already said.
 
 ### If the user plays
