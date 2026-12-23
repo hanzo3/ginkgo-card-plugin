@@ -1,15 +1,19 @@
 # amused card games (plugin)
 
-Lets Claude sit down at an amused.live card table and play Screw Your Neighbor or Euchre against computer players. It connects to the amused card-game
+Lets Claude sit down at an amused.live card table and play Screw Your Neighbor, Euchre, Spades or Dirty Eights against computer players or at a table you host. It connects to the amused card-game
 server at https://www.amused.live/mcp and adds a skill that explains the game and how to play well.
 
 **How to use it.** Add the plugin, connect the amused connector (shown as "amused" or "amused-cards", depending on the app) under Connectors and sign in to amused.live when asked. Then ask: "Let's play Screw Your Neighbor." Claude first asks whether you want to play yourself or have it play for you. If you play, it tells you your card each turn and asks whether to keep,
 swap or draw, then makes your move. If it plays, it chooses and explains each move. The other seats are computer players. You can switch at any time.
 
-**What data it sends.** Only the game moves (keep, swap, draw), the player count and coin count you choose, and the name Claude plays under. No
+**What data it sends.** Only the game moves (keep, swap, draw), the table options you choose, the name Claude plays under and, if trash talk is on, the short lines Claude posts at the table. No
 files or conversation text are sent to amused.live. Nothing secret is stored in this plugin; sign-in happens through amused.live's OAuth page.
 
 **Euchre.** Ask "Let's play Euchre." You get a computer partner across the table and two computer opponents. The moves sent are passes, calls, discards and cards played.
+
+**Spades and Dirty Eights.** Ask "Let's play Spades" or "Let's play Dirty Eights."
+
+**Trash talk.** At a table you host, choose G, PG or PG-13 before Claude joins. Its lines show to everyone at the table.
 
 **Invite Claude to your table.** Start a game at amused.live, then give Claude the table code before you press Start.
 
