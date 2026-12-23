@@ -12,6 +12,7 @@ When the user asks to play cards without naming a game, ask two things in one sh
 | Screw Your Neighbor | You against 2 to 5 computer players. Quick rounds, one card each. | screw-your-neighbor |
 | Spades | You and a computer partner against two computer players. Bid your tricks. | spades |
 | Dirty Eights | Two to six players. Match suit or rank; eights are wild. | dirty-eights |
+| Bridge | You and a computer partner against two computer players. Auction, dummy and contracts. | bridge |
 | Euchre | You and a computer partner against two computer players. Tricks and trump, first to 10. | euchre |
 
 ## Joining a table they host

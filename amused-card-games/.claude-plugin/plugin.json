@@ -1,8 +1,8 @@
 {
   "name": "amused-card-games",
   "displayName": "amused card games",
-  "version": "0.5.0",
-  "description": "Play Screw Your Neighbor, Euchre, Spades and Dirty Eights at amused.live, against computer players or at a table you host.",
+  "version": "0.6.0",
+  "description": "Play Screw Your Neighbor, Euchre, Spades, Bridge and Dirty Eights at amused.live, against computer players or at a table you host.",
   "author": {
     "name": "amused.live",
     "url": "https://www.amused.live/cards"
