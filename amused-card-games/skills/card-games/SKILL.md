@@ -14,6 +14,7 @@ When the user asks to play cards without naming a game, ask two things in one sh
 | Dirty Eights | Two to six players. Match suit or rank; eights are wild. | dirty-eights |
 | Bridge | You and a computer partner against two computer players. Auction, dummy and contracts. | bridge |
 | Euchre | You and a computer partner against two computer players. Tricks and trump, first to 10. | euchre |
+| A**hole (President) | Four to eight players, each for themselves. Get rid of your cards first. | ahole |
 
 ## Joining a table they host
 If they ask to join a game, ask you to join theirs, or give a code:
