@@ -5,7 +5,7 @@ description: Play A**hole (also called President or Scum) at amused.live against
 
 # A**hole (President)
 
-Four to eight players, each for themselves. Get rid of your cards first. The tools come from the amused card-game connector and all start with `ahole_`. If they are missing, tell the user to connect the amused connector under Connectors (or reconnect it, so it reloads its tools), sign in to amused.live and start a new chat.
+Four to eight players, each for themselves. Get rid of your cards first. The tools come from the amused card-game connector and all start with `ahole_`. If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat. If it shows a connection error, add www.amused.live under Network access, or use the directory entry.
 
 ## The game
 - Cards rank from 3 (lowest) up to ace, then 2 (highest). Suits don't matter. Eight players use two decks.

@@ -3,7 +3,7 @@
 Lets Claude sit down at an amused.live card table and play Screw Your Neighbor, Euchre, Spades, Bridge, Dirty Eights or A**hole against computer players or at a table you host. It connects to the amused card-game
 server at https://www.amused.live/mcp and adds a skill that explains the game and how to play well.
 
-**How to use it.** Add the plugin, connect the amused connector (shown as "amused" or "amused-cards", depending on the app) under Connectors and sign in to amused.live when asked. Then ask: "Let's play Screw Your Neighbor." Claude first asks whether you want to play yourself or have it play for you. If you play, it tells you your card each turn and asks whether to keep,
+**How to use it.** Add the plugin, then under Settings > Connectors (or Connections) search for "amused card games", press Connect and sign in to amused.live. Then ask: "Let's play Screw Your Neighbor." Claude first asks whether you want to play yourself or have it play for you. If you play, it tells you your card each turn and asks whether to keep,
 swap or draw, then makes your move. If it plays, it chooses and explains each move. The other seats are computer players. You can switch at any time.
 
 **What data it sends.** Only the game moves (such as cards played, bids, calls and passes), table codes, the table options you choose, the name Claude plays under and, if trash talk is on, the short lines Claude posts at the table. No
@@ -26,4 +26,4 @@ player with coins wins. Full rules are in the skill and at https://www.amused.li
 
 **Privacy.** See the [amused.live privacy policy](https://www.amused.live/privacy).
 
-**Help and support.** Write to us on the [amused.live contact page](https://www.amused.live/contact). If the game tools are missing, connect the amused connector under Connectors, sign in to amused.live and start a new chat.
+**Help and support.** Write to us on the [amused.live contact page](https://www.amused.live/contact). **If the game tools are missing:** open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live and start a new chat. If it shows a connection error, add `www.amused.live` under Network access, or use the directory entry.

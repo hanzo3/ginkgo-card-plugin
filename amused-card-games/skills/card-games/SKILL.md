@@ -16,6 +16,8 @@ When the user asks to play cards without naming a game, ask two things in one sh
 | Euchre | You and a computer partner against two computer players. Tricks and trump, first to 10. | euchre |
 | A**hole (President) | Four to eight players, each for themselves. Get rid of your cards first. | ahole |
 
+If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat. If it shows a connection error, add www.amused.live under Network access, or use the directory entry.
+
 ## Joining a table they host
 If they ask to join a game, ask you to join theirs, or give a code:
 - If they haven't named the game, ask which one.
