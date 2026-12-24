@@ -12,11 +12,20 @@ Four players in two teams; partners sit across. The tools come from the amused c
 - Each player bids the tricks they expect to take, 0 to 13. 0 is Nil.
 - Follow the suit led if you can. Spades are trump and can't be led until one has been played.
 - A team that makes its combined bid scores ten a trick bid; extra tricks are bags. First to the target wins (default 300).
+- A team that misses its bid loses ten a trick bid. This penalty is on by default, but starts off for mirror and suicide; the host can change it.
 - Bidding styles: standard, suicide, whiz and mirror. In mirror the game bids for everyone.
 - Regular Spades only: Cheaters Edition tables can't be joined.
 
+## Blind bids
+Off unless the host turns them on, and only with standard bidding. When a team is 100 or more points behind, the cards of its non-computer players start face down (`cardsFaceDown`).
+- **Team blind (Blind 6 to 13):** called before anyone bids. It is the whole team's bid, so the partner doesn't bid. It scores twenty a trick bid, won or lost, with or without the penalty.
+- **Blind Nil:** on your own turn, if you still haven't looked. It is worth 200, won or lost.
+- **Looking** (`spades_look_at_cards`) ends the chance to bid blind that hand.
+
+**When the user plays, this is their choice.** Never decline the team blind or look at their cards until they say so. Before anyone bids, show the table with the cards face down and offer "No blind", "Go blind" and "See my cards"; if they choose to go blind, ask for a number from 6 to 13. "See my cards" means `spades_no_blind` if it is still allowed, then `spades_look_at_cards`. On their turn with the cards still down, offer "See my cards" and "Blind Nil".
+
 ## Tools
-`spades_join_table` (`code`), `spades_start_table` (optional `target` 200, 300, 500, 750 or 1000, `bidding`, `talk`), `spades_get_table`, `spades_wait_for_turn`, `spades_bid` (`tricks`), `spades_play` (`card`, such as "QS" or "10H"; jokers are "BJ" and "LJ"), `spades_next_hand`, `spades_say` (`text`), `spades_leave_table`. Every move in `allowedMoves` gives the tool, its arguments and a label: use them as they are.
+`spades_join_table` (`code`), `spades_start_table` (optional `target` 200, 300, 500, 750 or 1000, `bidding`, `blinds`, `talk`), `spades_get_table`, `spades_wait_for_turn`, `spades_bid` (`tricks`, plus `blind: true` for a blind bid), `spades_no_blind`, `spades_look_at_cards`, `spades_play` (`card`, such as "QS" or "10H"; jokers are "BJ" and "LJ"), `spades_next_hand`, `spades_say` (`text`), `spades_leave_table`. Every move in `allowedMoves` gives the tool, its arguments and a label: use them as they are.
 
 ## Showing the table
 Show the table without being asked, every time the user is asked to decide and after each trick or hand. Draw it with the app's visual or widget tool (`show_table` is only for Screw Your Neighbor and Euchre, so don't call it here). Fall back to a short text layout only when nothing can draw.
@@ -45,7 +54,7 @@ Before you sit down at a new table, ask one question and wait: "Do you want to p
 4. Give advice only when asked.
 
 ### If Claude plays for the user
-Make one move per turn and say in a sentence what you did and why. Bid your aces, the jokers and long spades; bid Nil only with no high cards. Play low when your partner is already winning the trick. Once your team has its bid, avoid taking bags.
+Make one move per turn and say in a sentence what you did and why. Bid your aces, the jokers and long spades; bid Nil only with no high cards. Don't bid blind unless the user asked you to take that risk: when your cards are face down, use `spades_no_blind` if allowed, then `spades_look_at_cards`, and bid. The same goes at a table you joined, since a team blind commits your partner. Play low when your partner is already winning the trick. Once your team has its bid, avoid taking bags.
 
 ## What to draw
 Seats from `players`: the user (`fromYou` 0) at the bottom, 1 on the LEFT, the partner (2) across the top, 3 on the RIGHT. Show each bid and tricks taken, whose turn it is, the dealer, the cards in `trick`, both scores with bags, and the user's `hand` with the cards where `canPlay` is true standing out.
