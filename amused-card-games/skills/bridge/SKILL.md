@@ -5,7 +5,7 @@ description: Play contract bridge at amused.live with a computer partner against
 
 # Bridge
 
-Four players in two teams; partners sit across. The tools come from the amused card-game connector and all start with `bridge_`. If they are missing, tell the user to connect the amused connector under Connectors (or reconnect it, so it reloads its tools), sign in to amused.live and start a new chat.
+Four players in two teams; partners sit across. The tools come from the amused card-game connector and all start with `bridge_`. If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat. If it shows a connection error, add www.amused.live under Network access, or use the directory entry.
 
 ## The game
 - Thirteen cards each. In the auction each player passes, doubles, redoubles or bids a level (1 to 7) and a suit or notrump. The auction ends after three passes, and the last bid is the contract.
