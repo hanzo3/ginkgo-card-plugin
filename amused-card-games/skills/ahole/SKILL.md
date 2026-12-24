@@ -51,12 +51,12 @@ Make one move per turn and say in a sentence what you did. Lead your lowest card
 Seats from `players`, clockwise from the user (`fromYou` 0) at the bottom: each name, cards left, score, last hand's rank, and who has passed or gone out. Show the pile to beat and who played it, whose turn it is, the rank order if it is upside down, and the user's `hand`.
 
 ## Trash talk
-The host of a table can allow trash talking: No (the default), G, PG or PG-13. While it is on, the table data has a `trashTalk` block.
+The host of a table can allow trash talking: No (the default), G, PG, PG-13 or R. PG-13 and R need a signed-in host. While it is on, the table data has a `trashTalk` block.
 - Follow `trashTalk.how` and stay within `trashTalk.level`. Talking is expected then: don't wait to be asked.
 - Send a line with `ahole_say`, or in the `say` field of your move. One short line, 120 characters at most.
 - Jab only at the game and the play, never at anyone's personal traits. Never give away your cards. Stop if anyone asks.
 - Without a `trashTalk` block, send no table lines.
-- At a new table you start, pass `talk` ("g", "pg" or "pg13") to `ahole_start_table` only if the user asks for trash talk.
+- At a new table you start, pass `talk` ("g", "pg", "pg13" or "r") to `ahole_start_table` only if the user asks for trash talk.
 
 ## Either way
 - When a hand is over, say the finishing order from `finishingOrder`, then offer "Deal next hand" (`ahole_next_hand`). At your own table it waits until the user asks.

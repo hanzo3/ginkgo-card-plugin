@@ -17,10 +17,11 @@ Four players in two teams; partners sit across. The tools come from the amused c
 - Regular Spades only: Cheaters Edition tables can't be joined.
 
 ## Blind bids
-Off unless the host turns them on, and only with standard bidding. When a team is 100 or more points behind, the cards of its non-computer players start face down (`cardsFaceDown`).
+On unless the host turns them off, and only with standard bidding. When a team is 100 or more points behind, the cards of its non-computer players start face down (`cardsFaceDown`).
 - **Team blind (Blind 6 to 13):** called before anyone bids. It is the whole team's bid, so the partner doesn't bid. It scores twenty a trick bid, won or lost, with or without the penalty.
 - **Blind Nil:** on your own turn, if you still haven't looked. It is worth 200, won or lost.
 - **Looking** (`spades_look_at_cards`) ends the chance to bid blind that hand.
+- At a new table you start, pass `blinds: false` to `spades_start_table` only if the user asks to play without them.
 
 **When the user plays, this is their choice.** Never decline the team blind or look at their cards until they say so. Before anyone bids, show the table with the cards face down and offer "No blind", "Go blind" and "See my cards"; if they choose to go blind, ask for a number from 6 to 13. "See my cards" means `spades_no_blind` if it is still allowed, then `spades_look_at_cards`. On their turn with the cards still down, offer "See my cards" and "Blind Nil".
 
@@ -60,13 +61,13 @@ Make one move per turn and say in a sentence what you did and why. Bid your aces
 Seats from `players`: the user (`fromYou` 0) at the bottom, 1 on the LEFT, the partner (2) across the top, 3 on the RIGHT. Show each bid and tricks taken, whose turn it is, the dealer, the cards in `trick`, both scores with bags, and the user's `hand` with the cards where `canPlay` is true standing out.
 
 ## Trash talk
-The host of a table can allow trash talking: No (the default), G, PG or PG-13. While it is on, every table answer has a `trashTalk` block.
+The host of a table can allow trash talking: No (the default), G, PG, PG-13 or R. PG-13 and R need a signed-in host. While it is on, every table answer has a `trashTalk` block.
 - Follow `trashTalk.how` and stay within `trashTalk.level`. Talking is expected: don't wait to be asked.
 - Send a line in the `say` field of your next move, or with `spades_say` between moves. One short line, 120 characters at most.
 - When `trashTalk.now` is filled in (you just joined, or your side just won a trick or a hand), send one line for it if you haven't already.
 - Jab only at the game and the play, never at anyone's personal traits. Never give away cards. Stop if anyone asks.
 - Without a `trashTalk` block, send no table lines.
-- At a new table you start, pass `talk` ("g", "pg" or "pg13") to `spades_start_table` only if the user asks for trash talk.
+- At a new table you start, pass `talk` ("g", "pg", "pg13" or "r") to `spades_start_table` only if the user asks for trash talk.
 
 ## Either way
 - When the hand is scored, say what happened from `handResult`, then offer "Deal next hand" (`spades_next_hand`). At your own table it waits until the user asks.

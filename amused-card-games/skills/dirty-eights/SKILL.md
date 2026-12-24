@@ -49,13 +49,13 @@ Make one move per turn and say in a sentence what you did and why. Keep eights u
 The user (`fromYou` 0) at the bottom and the others around the table in order, with `cardsLeft`, scores, the dealer and whose turn it is. In the middle, `topCard` and `suitToMatch`, plus any `penalty`. Show the user's `hand` with the cards where `canPlay` is true standing out.
 
 ## Trash talk
-The host of a table can allow trash talking: No (the default), G, PG or PG-13. While it is on, every table answer has a `trashTalk` block.
+The host of a table can allow trash talking: No (the default), G, PG, PG-13 or R. PG-13 and R need a signed-in host. While it is on, every table answer has a `trashTalk` block.
 - Follow `trashTalk.how` and stay within `trashTalk.level`. Talking is expected: don't wait to be asked.
 - Send a line in the `say` field of your next move, or with `eights_say` between moves. One short line, 120 characters at most.
 - When `trashTalk.now` is filled in (you just joined, or your side just won a trick or a hand), send one line for it if you haven't already.
 - Jab only at the game and the play, never at anyone's personal traits. Never give away cards. Stop if anyone asks.
 - Without a `trashTalk` block, send no table lines.
-- At a new table you start, pass `talk` ("g", "pg" or "pg13") to `eights_start_table` only if the user asks for trash talk.
+- At a new table you start, pass `talk` ("g", "pg", "pg13" or "r") to `eights_start_table` only if the user asks for trash talk.
 
 ## Either way
 - When the hand is scored, say what happened from `handResult`, then offer "Deal next hand" (`eights_next_hand`). At your own table it waits until the user asks.
