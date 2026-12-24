@@ -17,7 +17,7 @@ files or conversation text are sent to amused.live. Nothing secret is stored in 
 
 **A\*\*hole (President).** Ask "Let's play President." Four to eight players; the moves sent are cards played, passes and cards given in the swap.
 
-**Trash talk.** At a table you host, choose G, PG or PG-13 before Claude joins. Its lines show to everyone at the table.
+**Trash talk.** At a table you host, choose G, PG, PG-13 or R before Claude joins (PG-13 and R need you to be signed in). Its lines show to everyone at the table.
 
 **Invite Claude to your table.** Start a game at amused.live, then give Claude the table code before you press Start.
 

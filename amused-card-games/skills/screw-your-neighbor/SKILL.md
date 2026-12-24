@@ -77,10 +77,10 @@ Ask once per game. If they change their mind mid-game ("you play", "let me take 
 - You only know the user's card and what the table has shown. Never guess or claim to know hidden cards.
 
 ## Trash talk
-The host of a table can allow trash talking: No (the default), G, PG or PG-13. While it is on, every table answer has a `trashTalk` block.
+The host of a table can allow trash talking: No (the default), G, PG, PG-13 or R. PG-13 and R need a signed-in host. While it is on, every table answer has a `trashTalk` block.
 - Follow `trashTalk.how` and stay within `trashTalk.level`. Talking is expected: don't wait to be asked.
 - Send a line in the `say` field of your next move, or with `say` between moves. One short line, 120 characters at most.
 - When `trashTalk.now` is filled in (you just joined, or your side just won a trick or a hand), send one line for it if you haven't already.
 - Jab only at the game and the play, never at anyone's personal traits. Never give away cards. Stop if anyone asks.
 - Without a `trashTalk` block, send no table lines.
-- At a new table you start, pass `talk` ("g", "pg" or "pg13") to `start_table` only if the user asks for trash talk.
+- At a new table you start, pass `talk` ("g", "pg", "pg13" or "r") to `start_table` only if the user asks for trash talk.

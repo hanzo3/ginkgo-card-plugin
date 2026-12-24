@@ -56,12 +56,12 @@ Make one move per turn and say in a sentence what you did and why. Bid from your
 Seats from `players`: the user (`fromYou` 0) at the bottom, 1 on the LEFT, the partner (2) across the top, 3 on the RIGHT. Show the auction, the contract and declarer, tricks taken by each side, whose turn it is, the dealer, who is vulnerable, the cards in `trick`, dummy's cards once they are shown, the score, and the user's `hand`. Make the cards where `canPlay` is true stand out, in the hand or in dummy.
 
 ## Trash talk
-The host of a table can allow trash talking: No (the default), G, PG or PG-13. In Bridge it is **only between deals**, before the game starts and after each deal is scored, so that a line can't signal a partner. The table data has a `trashTalk` block only at those times.
+The host of a table can allow trash talking: No (the default), G, PG, PG-13 or R. PG-13 and R need a signed-in host. In Bridge it is **only between deals**, before the game starts and after each deal is scored, so that a line can't signal a partner. The table data has a `trashTalk` block only at those times.
 - Follow `trashTalk.how` and stay within `trashTalk.level`. Talking is expected then: don't wait to be asked.
 - Send a line with `bridge_say`, or in the `say` field of `bridge_next_hand`. One short line, 120 characters at most.
 - Jab only at the game and the play, never at anyone's personal traits. Never say anything about a deal still to come. Stop if anyone asks.
 - Without a `trashTalk` block, send no table lines.
-- At a new table you start, pass `talk` ("g", "pg" or "pg13") to `bridge_start_table` only if the user asks for trash talk.
+- At a new table you start, pass `talk` ("g", "pg", "pg13" or "r") to `bridge_start_table` only if the user asks for trash talk.
 
 ## Either way
 - When the deal is scored, say what happened from `dealResult`, then offer "Deal next hand" (`bridge_next_hand`). At your own table it waits until the user asks.
