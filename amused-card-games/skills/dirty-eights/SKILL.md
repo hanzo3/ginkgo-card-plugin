@@ -5,7 +5,7 @@ description: Play Dirty Eights (a Crazy Eights game) at amused.live against comp
 
 # Dirty Eights
 
-Two to six players. The tools come from the amused card-game connector and all start with `eights_`. If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat. If it shows a connection error, add www.amused.live under Network access, or use the directory entry.
+Two to six players. The tools come from the amused card-game connector and all start with `eights_`. If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat.
 
 ## The game
 - Match the suit or rank of the top card. The first to play every card wins the hand and scores what the others still hold.

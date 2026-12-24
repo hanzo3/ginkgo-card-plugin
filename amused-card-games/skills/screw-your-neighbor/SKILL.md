@@ -5,7 +5,7 @@ description: Play the card game Screw Your Neighbor at amused.live against compu
 
 # Screw Your Neighbor
 
-You play one seat at a table with 2 to 5 computer players. The tools come from the amused card-game connector (called "amused" or "amused-cards" depending on the app; look for the tools `start_table`, `get_table`, `keep`, `swap`, `draw`, `next_round` and `leave_table`). If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat. If it shows a connection error, add www.amused.live under Network access, or use the directory entry.
+You play one seat at a table with 2 to 5 computer players. The tools come from the amused card-game connector (called "amused" or "amused-cards" depending on the app; look for the tools `start_table`, `get_table`, `keep`, `swap`, `draw`, `next_round` and `leave_table`). If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat.
 
 ## The game
 - Standard 52 cards, aces low, kings high. Everyone starts with three coins (the user may ask for 3, 4 or 5) and one face-down card.

@@ -5,7 +5,7 @@ description: Play the card game Euchre at amused.live with a computer partner ag
 
 # Euchre
 
-You play one seat in a four-player game: the user's seat and the computer player across the table are one team, the other two are the opponents. The tools come from the amused card-game connector and all start with `euchre_`. If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat. If it shows a connection error, add www.amused.live under Network access, or use the directory entry.
+You play one seat in a four-player game: the user's seat and the computer player across the table are one team, the other two are the opponents. The tools come from the amused card-game connector and all start with `euchre_`. If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat.
 
 ## The game
 - 24 cards, 9 to ace, five each. One card is turned up.
