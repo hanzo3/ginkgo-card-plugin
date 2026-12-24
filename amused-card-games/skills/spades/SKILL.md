@@ -5,7 +5,7 @@ description: Play the card game Spades at amused.live with a computer partner ag
 
 # Spades
 
-Four players in two teams; partners sit across. The tools come from the amused card-game connector and all start with `spades_`. If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat. If it shows a connection error, add www.amused.live under Network access, or use the directory entry.
+Four players in two teams; partners sit across. The tools come from the amused card-game connector and all start with `spades_`. If the game tools are missing, tell the user: open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live, and start a new chat.
 
 ## The game
 - Thirteen cards each. The Big Joker is highest, then the Little Joker; both count as spades. Some tables add 2♦ and 2♠ next (`topCards` says).

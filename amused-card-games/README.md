@@ -26,4 +26,4 @@ player with coins wins. Full rules are in the skill and at https://www.amused.li
 
 **Privacy.** See the [amused.live privacy policy](https://www.amused.live/privacy).
 
-**Help and support.** Write to us on the [amused.live contact page](https://www.amused.live/contact). **If the game tools are missing:** open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live and start a new chat. If it shows a connection error, add `www.amused.live` under Network access, or use the directory entry.
+**Help and support.** Write to us on the [amused.live contact page](https://www.amused.live/contact). **If the game tools are missing:** open Settings, then Connectors (some apps call it Connections), search for "amused card games", press Connect, sign in to amused.live and start a new chat.
